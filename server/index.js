@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import connectDB from "./config/database.js";
 import errorHandler from "./middleware/errorHandler.js";
+import authRoute from "./routes/authRoute.js";
 
 dotenv.config();
 
@@ -27,6 +28,9 @@ app.get("/api/health", (req, res) => {
     timestamp: new Date().toISOString()
   })
 }) 
+
+//Api routes
+app.use('/api/auth', authRoute);
 
 app.use(errorHandler)
 
