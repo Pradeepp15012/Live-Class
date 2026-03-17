@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import connectDB from "./config/database.js";
+import errorHandler from "./middleware/errorHandler.js";
 
 dotenv.config();
 
@@ -26,6 +27,8 @@ app.get("/api/health", (req, res) => {
     timestamp: new Date().toISOString()
   })
 }) 
+
+app.use(errorHandler)
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`)
